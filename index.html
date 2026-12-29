@@ -271,7 +271,7 @@ function plaque(a,i,rid){return cv(768,270,(x,w,h)=>{const wc=ROOMS[rid].wall,r0
  const ci=a.title.indexOf(':'),parts=ci>0?[a.title.slice(0,ci+1),a.title.slice(ci+1).trim()]:[a.title];let y=parts.length>1?72:96;
  x.fillStyle='#fffaf0';parts.forEach(t=>{let fs=parts.length>1?52:66;x.font='700 '+fs+'px Georgia';while(x.measureText(t).width>w-80&&fs>24){fs-=2;x.font='700 '+fs+'px Georgia'}x.fillText(t,40,y);y+=58});
  x.fillStyle=md;x.font='600 30px system-ui';x.fillText(ROOMS[rid].s.toUpperCase()+'   \u00b7   No. '+String(a.no).padStart(2,'0'),40,parts.length>1?196:176);
- x.fillStyle='rgba(255,255,255,.72)';x.font='italic 28px Georgia';x.fillText('Larry\u2019s Art Gallery \u00b7 2026',40,244)})}
+ x.fillStyle='rgba(255,255,255,.72)';x.font='italic 28px Georgia';x.fillText('Larry\u2019s Art Gallery \u00b7 '+Math.max(2027,new Date().getFullYear()),40,244)})}
 function addArt(a,i,img,S,rid){
  const asp=img.width/img.height;let w,h;if(asp>=1){w=S.big?5.4:3.3;h=w/asp}else{h=2.6;w=h*asp}
  const RM=ROOMS[rid],mt=.16,aw=w+2*mt,ah=h+2*mt,fl=.035,gl=.1,fw=.27,W0=aw+2*fl,H0=ah+2*fl,W1=W0+2*gl,H1=H0+2*gl,OW=W1+2*fw,OH=H1+2*fw,yb=S.y||0;
